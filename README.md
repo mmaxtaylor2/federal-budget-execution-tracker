@@ -2,6 +2,8 @@
 
 A repeatable review of how the Department of Justice (DOJ) turns budget authority into obligations and payments. It uses public USAspending.gov data for FY2017 to FY2026 and covers 47 federal accounts. The output is a Power BI dashboard and a set of clean tables that can be rerun each month.
 
+**Tools:** Python (pandas, matplotlib) · REST API (USAspending.gov) · Power BI (DAX)
+
 ![Unobligated share](assets/1_unobligated_share.png)
 
 ## Situation
@@ -77,9 +79,8 @@ All of it feeds a dashboard a budget analyst could reuse each month.
 
 ## How to read the numbers
 
-- **Not all unobligated money is unused money.** Some DOJ accounts, such as fee accounts, trust funds and multi-year construction money, legally carry their balances into the next year. A high unobligated share is a signal to look closer, not proof of waste.
-- **"Outlays minus obligations" is a proxy, not an exact unpaid balance.** A year's outlays include payments on obligations made in earlier years. The account-level balance endpoints were not available, so the flag shows the direction each account is moving.
-- **Earlier years are quarterly.** FY2017-2021 only report quarterly, so the monthly views start in FY2022.
+- Some unobligated money legally carries over (fee accounts, trust funds, multi-year construction), so a high share is a signal to review, not proof of waste.
+- "Outlays minus obligations" shows the direction an account is moving, not an exact unpaid balance. Monthly views start in FY2022 because earlier years are quarterly.
 
 ## Run it
 
@@ -95,19 +96,6 @@ To refresh the raw data, request these two endpoints:
 
 Save the responses in `data/raw/`. Changing `015` to another agency code (for example `097` for DoD or `075` for HHS) points the pipeline at that agency.
 
-**Power BI:** open `powerbi/DOJ Budget Execution.pbip`. If the files are somewhere other than the path in the project, update the `DataFolder` parameter under Transform data > Manage parameters to point at the `data` folder, then refresh.
-
-## Files
-
-| Path | What it is |
-|---|---|
-| `data/raw/` | API responses as pulled on 2026-12-19 |
-| `data/annual_execution.csv` | Resources, obligations, outlays and unobligated share by year |
-| `data/monthly_obligations.csv` | Monthly and cumulative obligations, FY2022-2026 |
-| `data/account_execution.csv` | 47 accounts by year, with short names and flags |
-| `data/account_change.csv` | FY2025 vs FY2026 obligations by account |
-| `src/build_tables.py` | Cleaning, reconciliation and flag rules |
-| `src/charts.py` | README charts |
-| `powerbi/` | Power BI project (PBIP: semantic model and report) |
+**Power BI:** open `powerbi/DOJ Budget Execution.pbip` in Power BI Desktop and refresh. If the files are somewhere other than the path in the project, update the `DataFolder` parameter under Transform data > Manage parameters to point at the `data` folder, then refresh.
 
 Source: USAspending.gov, U.S. Department of the Treasury. The data is public domain.
