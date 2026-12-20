@@ -77,6 +77,16 @@ All of it feeds a dashboard a budget analyst could reuse each month.
 | Assets Forfeiture Fund | +$1.1B |
 | Victims of State Sponsored Terrorism Fund | +$1.0B |
 
+## Dashboard
+
+Dashboard preview, drawn from the same data and measures as the Power BI report in [`powerbi/`](powerbi/).
+
+![Budget execution](powerbi/screenshots/1_budget_execution.png)
+
+![Year end surge](powerbi/screenshots/2_year_end_surge.png)
+
+![Account balances](powerbi/screenshots/3_account_balances.png)
+
 ## How to read the numbers
 
 - Some unobligated money legally carries over (fee accounts, trust funds, multi-year construction), so a high share is a signal to review, not proof of waste.
