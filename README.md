@@ -1,8 +1,6 @@
 # Federal Budget Execution Tracker: Department of Justice
 
-**Skills:** Python (pandas) · REST API (USAspending.gov) · Power BI (DAX) · budget execution · data reconciliation
-
-**Keywords:** Federal budget execution · Obligations and outlays · Data reconciliation · Appropriations · Variance reporting
+**Skills:** Python (pandas) · REST API (USAspending.gov) · Power BI (DAX) · budget execution · data reconciliation · obligations and outlays · appropriations · variance reporting
 
 I wanted to see how much of the Department of Justice's money actually gets obligated, when, and which accounts lag behind. So I pulled 10 years of public USAspending.gov data (FY2017-FY2026, 47 federal accounts), checked that the account detail ties to the agency total to the cent, and built a dashboard that can be rerun each month.
 
