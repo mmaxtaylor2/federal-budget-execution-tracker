@@ -8,7 +8,7 @@ I wanted to see how much of the Department of Justice's money actually gets obli
 
 **What I found**
 - DOJ had $85.7B available in FY2026 but obligated $57.8B, leaving $27.8B (32.5%) unobligated. That share was 15-22% in FY2020-24 and 32-37% in FY2025-26.
-- September is the biggest single month every year. In FY2026 it obligated $8.4B, about 1.9x a typical month.
+- September has been the biggest single month every year since FY2022 (the first year with monthly data). In FY2026 it obligated $8.4B, about 1.9x a typical month.
 - Six accounts are building unpaid balances: about $1.2B obligated but not yet paid in FY2026. The largest are the new One Big Beautiful Bill Act Sec. 100054 account and BOP Buildings and Facilities.
 - Grant and construction accounts show the opposite: payments run ahead of new obligations as older awards are paid down.
 
