@@ -80,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Every year, September is the biggest single month (Oct-Nov is reported together)'"
+                  "Value": "'September is the biggest month every year'"
                 }
               }
             },
