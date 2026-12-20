@@ -108,4 +108,19 @@ Save the responses in `data/raw/`. Changing `015` to another agency code (for ex
 
 **Power BI:** open `powerbi/DOJ Budget Execution.pbip` in Power BI Desktop and refresh. If the files are somewhere other than the path in the project, update the `DataFolder` parameter under Transform data > Manage parameters to point at the `data` folder, then refresh.
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    A["USAspending API<br/>agency totals"] --> C["build_tables.py"]
+    B["USAspending API<br/>47 federal accounts"] --> C
+    C --> D{"Accounts tie to<br/>agency total?"}
+    D -->|"$0 difference"| E["Annual + monthly tables"]
+    D --> F["Account flags<br/>building vs. paying down"]
+    E --> G["Charts"]
+    F --> G
+    E --> H["Power BI<br/>3 pages, 17 measures"]
+    F --> H
+```
+
 Source: USAspending.gov, U.S. Department of the Treasury. The data is public domain.
