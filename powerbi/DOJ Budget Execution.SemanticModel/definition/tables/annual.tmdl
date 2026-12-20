@@ -1,0 +1,69 @@
+table annual
+	lineageTag: 315bfa2f-ab8b-4a36-8692-7b88daf8866a
+
+	column fy
+		dataType: string
+		lineageTag: 9a04e295-9946-42e4-9098-d80892e072f9
+		summarizeBy: none
+		sourceColumn: fy
+		sortByColumn: fiscal_year
+
+	column fiscal_year
+		dataType: int64
+		lineageTag: 981ba5ec-cf33-4ea0-a8ce-9e5beae2349f
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column budgetary_resources
+		dataType: double
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 6a0aecba-576f-41d4-bd81-3d8d46e488b1
+		summarizeBy: none
+		sourceColumn: budgetary_resources
+
+	column obligated
+		dataType: double
+		formatString: \$#,0.0,,,"B"
+		lineageTag: f71ee0ac-b42c-46dd-9e5b-9ce319514d8b
+		summarizeBy: none
+		sourceColumn: obligated
+
+	column outlayed
+		dataType: double
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 31e3ac11-2bdf-429b-9171-88c1e104793a
+		summarizeBy: none
+		sourceColumn: outlayed
+
+	column unobligated
+		dataType: double
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 6e082916-0d99-41d3-9e87-d5d90b33e536
+		summarizeBy: none
+		sourceColumn: unobligated
+
+	column obligation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 225c26b9-dd2b-4d6d-9be6-b50516c83cf4
+		summarizeBy: none
+		sourceColumn: obligation_rate
+
+	column unobligated_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 22384cdb-015e-453b-8261-100b83fc4a2b
+		summarizeBy: none
+		sourceColumn: unobligated_share
+
+	partition annual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "annual_execution.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"fiscal_year", each if _ = "" then null else _}, {"budgetary_resources", each if _ = "" then null else _}, {"obligated", each if _ = "" then null else _}, {"outlayed", each if _ = "" then null else _}, {"unobligated", each if _ = "" then null else _}, {"obligation_rate", each if _ = "" then null else _}, {"unobligated_share", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy", type text}, {"fiscal_year", Int64.Type}, {"budgetary_resources", type number}, {"obligated", type number}, {"outlayed", type number}, {"unobligated", type number}, {"obligation_rate", type number}, {"unobligated_share", type number}}, "en-US")
+				in
+				    Typed
+

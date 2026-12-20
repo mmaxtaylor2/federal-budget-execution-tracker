@@ -1,0 +1,28 @@
+{
+  "name": "Federal",
+  "dataColors": [
+    "#112E51",
+    "#AEB8C4",
+    "#B5121B",
+    "#C99700",
+    "#4A77B4",
+    "#2E8540"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#112E51",
+  "tableAccent": "#112E51",
+  "textClasses": {
+    "title": {
+      "fontSize": 16,
+      "color": "#112E51"
+    },
+    "label": {
+      "fontSize": 13,
+      "color": "#112E51"
+    },
+    "callout": {
+      "fontSize": 28,
+      "color": "#112E51"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+table monthly
+	lineageTag: 7bbb0809-19f1-4b17-9627-6f66a98361d0
+
+	column fy
+		dataType: string
+		lineageTag: e2afc873-92ad-4c0c-a41f-1b8e7dd30527
+		summarizeBy: none
+		sourceColumn: fy
+		sortByColumn: fiscal_year
+
+	column fiscal_year
+		dataType: int64
+		lineageTag: 116ef227-db08-4322-ae6f-b4b26205be49
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column period
+		dataType: int64
+		lineageTag: ecd8fe6a-d462-415a-8106-5ab371c3109b
+		summarizeBy: none
+		sourceColumn: period
+
+	column month
+		dataType: string
+		lineageTag: e41896f2-f98f-4c13-98d9-f28138d43f4f
+		summarizeBy: none
+		sourceColumn: month
+		sortByColumn: period
+
+	column cumulative_obligated
+		dataType: double
+		formatString: \$#,0.0,,,"B"
+		lineageTag: f713e67d-ec85-472d-9d18-4ac0031451ad
+		summarizeBy: none
+		sourceColumn: cumulative_obligated
+
+	column monthly_obligated
+		dataType: double
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 8dbfba30-1ca3-40c0-b6a0-389adf8bfceb
+		summarizeBy: none
+		sourceColumn: monthly_obligated
+
+	column share_of_year
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7596ea17-de05-4edc-bb09-331c70817681
+		summarizeBy: none
+		sourceColumn: share_of_year
+
+	partition monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "monthly_obligations.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"fiscal_year", each if _ = "" then null else _}, {"period", each if _ = "" then null else _}, {"cumulative_obligated", each if _ = "" then null else _}, {"monthly_obligated", each if _ = "" then null else _}, {"share_of_year", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy", type text}, {"fiscal_year", Int64.Type}, {"period", Int64.Type}, {"month", type text}, {"cumulative_obligated", type number}, {"monthly_obligated", type number}, {"share_of_year", type number}}, "en-US")
+				in
+				    Typed
+

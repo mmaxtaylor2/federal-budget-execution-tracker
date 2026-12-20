@@ -1,0 +1,77 @@
+table accounts
+	lineageTag: c0220bc0-6ca0-4a62-8c52-792bfd89b1a3
+
+	column fy
+		dataType: string
+		lineageTag: 3a2f7eed-6f24-4bc9-8dfa-62e1aebd331d
+		summarizeBy: none
+		sourceColumn: fy
+
+	column fiscal_year
+		dataType: int64
+		lineageTag: d30f454a-e69f-4d49-8bd2-4ab1aabf00ad
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column account_code
+		dataType: string
+		lineageTag: d1795cf8-ede0-4d05-a347-1cd5014e7c58
+		summarizeBy: none
+		sourceColumn: account_code
+
+	column account
+		dataType: string
+		lineageTag: 793f7364-ca3d-4127-8dc1-f48d04d856a8
+		summarizeBy: none
+		sourceColumn: account
+
+	column component
+		dataType: string
+		lineageTag: e3c27c08-0242-430e-bd28-aca084e6245b
+		summarizeBy: none
+		sourceColumn: component
+
+	column full_name
+		dataType: string
+		lineageTag: 8c5d8c6d-cc7e-4ded-9e39-e1290510ca27
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column obligated
+		dataType: double
+		formatString: \$#,0,,"M"
+		lineageTag: f7fe841f-03e2-432b-b14a-36177f81f2ea
+		summarizeBy: none
+		sourceColumn: obligated
+
+	column outlayed
+		dataType: double
+		formatString: \$#,0,,"M"
+		lineageTag: 3492714c-9678-4865-984f-8e08cde75f70
+		summarizeBy: none
+		sourceColumn: outlayed
+
+	column outlay_minus_obligation
+		dataType: double
+		formatString: \$#,0,,"M"
+		lineageTag: 1f919d5e-0b11-4dc5-97ee-bf80b710f95e
+		summarizeBy: none
+		sourceColumn: outlay_minus_obligation
+
+	column balance_flag
+		dataType: string
+		lineageTag: 1d86d68a-0301-4669-842e-2a145bc53ff9
+		summarizeBy: none
+		sourceColumn: balance_flag
+
+	partition accounts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "account_execution.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"fiscal_year", each if _ = "" then null else _}, {"obligated", each if _ = "" then null else _}, {"outlayed", each if _ = "" then null else _}, {"outlay_minus_obligation", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy", type text}, {"fiscal_year", Int64.Type}, {"account_code", type text}, {"account", type text}, {"component", type text}, {"full_name", type text}, {"obligated", type number}, {"outlayed", type number}, {"outlay_minus_obligation", type number}, {"balance_flag", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,83 @@
+table _Measures
+	lineageTag: 28e9e5de-9fb8-4696-8094-d5fd24648885
+
+	measure 'FY2026 Budgetary Resources' = CALCULATE ( SUM ( annual[budgetary_resources] ), annual[fiscal_year] = 2026 )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: dc7965fd-4bbe-4bcd-aac2-9a892a4b78bb
+
+	measure 'FY2026 Obligated' = CALCULATE ( SUM ( annual[obligated] ), annual[fiscal_year] = 2026 )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 56e388fb-6916-422d-9568-2a4df461122e
+
+	measure 'FY2026 Not Obligated' = CALCULATE ( SUM ( annual[unobligated] ), annual[fiscal_year] = 2026 )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 77e90066-55c2-4206-9a7c-13ebcede26fa
+
+	measure 'FY2026 Share Not Obligated' = DIVIDE ( [FY2026 Not Obligated], [FY2026 Budgetary Resources] )
+		formatString: 0.0%
+		lineageTag: 34e2829c-cd20-4fd4-912e-edffa72ca45c
+
+	measure 'Obligated' = SUM ( annual[obligated] )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 605e5563-0801-473e-982d-23020c05a782
+
+	measure 'Not Obligated' = SUM ( annual[unobligated] )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 6e4486fc-40fe-4e9f-a5eb-6fb42cada7a9
+
+	measure 'Cumulative Share of Year' = SUM ( monthly[share_of_year] )
+		formatString: 0.0%
+		lineageTag: 5cd123a5-4deb-4c85-b953-4d5a43967247
+
+	measure 'Monthly Obligations' = SUM ( monthly[monthly_obligated] )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 1d1b1eb6-7c49-4da5-8226-f67e7c1edb6c
+
+	measure 'September Obligations FY2026' = CALCULATE ( SUM ( monthly[monthly_obligated] ), monthly[fiscal_year] = 2026, monthly[period] = 12 )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: a12ba029-b042-4237-ae06-d5c81a300a56
+
+	measure 'Typical Month FY2026' = CALCULATE ( AVERAGE ( monthly[monthly_obligated] ), monthly[fiscal_year] = 2026, monthly[period] >= 3, monthly[period] <= 11 )
+		formatString: \$#,0.0,,,"B"
+		lineageTag: 70f42efb-a42b-4aa4-8079-f4f517b279b0
+
+	measure 'September vs Typical Month' = DIVIDE ( [September Obligations FY2026], [Typical Month FY2026] )
+		formatString: 0.0"x"
+		lineageTag: e82a2feb-76b3-4a17-b01b-ab9d4fc2d183
+
+	measure 'Q4 Share FY2026' = CALCULATE ( 1 - SUM ( monthly[share_of_year] ), monthly[fiscal_year] = 2026, monthly[period] = 9 )
+		formatString: 0.0%
+		lineageTag: 2db851c6-35a8-4d6d-86be-1bdff55c8ca4
+
+	measure 'Outlays minus Obligations' = SUM ( accounts[outlay_minus_obligation] )
+		formatString: \$#,0,,"M"
+		lineageTag: 56681dcf-75f3-40ee-8e39-a07590c5c9c1
+
+	measure 'Accounts Building Balances' = CALCULATE ( COUNTROWS ( accounts ), accounts[fiscal_year] = 2026, accounts[balance_flag] = "Unpaid balance building" )
+		formatString: 0
+		lineageTag: d8f40fec-3558-4683-8d81-42c82c8d2d39
+
+	measure 'Accounts Paying Down' = CALCULATE ( COUNTROWS ( accounts ), accounts[fiscal_year] = 2026, accounts[balance_flag] = "Paying down older awards" )
+		formatString: 0
+		lineageTag: b4bab21e-3f39-4199-b645-84c13753e4ae
+
+	measure 'New Unpaid Balance FY2026' = CALCULATE ( -SUM ( accounts[outlay_minus_obligation] ), accounts[fiscal_year] = 2026, accounts[balance_flag] = "Unpaid balance building" )
+		formatString: \$#,0,,"M"
+		lineageTag: e183db0d-0daf-411c-8588-cc7c7b3ab0e6
+
+	measure 'Account Total Check' = CALCULATE ( SUM ( accounts[obligated] ), accounts[fiscal_year] = 2026 ) - [FY2026 Obligated]
+		formatString: \$#,0
+		lineageTag: d5c13396-0a10-4f9e-868a-1ff648885bae
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 8a587590-36a2-4055-83a1-3130276e1f23
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { "" }
+

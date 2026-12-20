@@ -1,0 +1,5 @@
+expression DataFolder = "\\Mac\Home\Downloads\federal-budget-execution-tracker\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c106a95-d0be-485d-b332-932518fbe3a9
+
+	annotation PBI_ResultType = Text
+

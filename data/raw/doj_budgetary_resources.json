@@ -1,0 +1,383 @@
+{
+ "toptier_code": "015",
+ "source": "https://api.usaspending.gov/api/v2/agency/015/budgetary_resources/",
+ "retrieved": "2026-12-19",
+ "agency_data_by_year": [
+  {
+   "fiscal_year": 2026,
+   "agency_budgetary_resources": 85658494970.66,
+   "agency_total_obligated": 57811175079.57,
+   "agency_total_outlayed": 54899179286.93,
+   "agency_obligation_by_period": [
+    {
+     "period": 2,
+     "obligated": 9545380298.06
+    },
+    {
+     "period": 3,
+     "obligated": 16128441320.63
+    },
+    {
+     "period": 4,
+     "obligated": 18859043547.76
+    },
+    {
+     "period": 5,
+     "obligated": 22959105192.39
+    },
+    {
+     "period": 6,
+     "obligated": 27624906513.07
+    },
+    {
+     "period": 7,
+     "obligated": 33237026100.9
+    },
+    {
+     "period": 8,
+     "obligated": 36780982231.06
+    },
+    {
+     "period": 9,
+     "obligated": 40725558190.49
+    },
+    {
+     "period": 10,
+     "obligated": 45473872399.01
+    },
+    {
+     "period": 11,
+     "obligated": 49364805795.61
+    },
+    {
+     "period": 12,
+     "obligated": 57811175079.57
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2025,
+   "agency_budgetary_resources": 79483838493.75,
+   "agency_total_obligated": 50454183477.6,
+   "agency_total_outlayed": 52345326420.1,
+   "agency_obligation_by_period": [
+    {
+     "period": 2,
+     "obligated": 8272498996.8
+    },
+    {
+     "period": 3,
+     "obligated": 12861390325.69
+    },
+    {
+     "period": 4,
+     "obligated": 16777367156.36
+    },
+    {
+     "period": 5,
+     "obligated": 20472959026.25
+    },
+    {
+     "period": 6,
+     "obligated": 23543169654.94
+    },
+    {
+     "period": 7,
+     "obligated": 26727665810.09
+    },
+    {
+     "period": 8,
+     "obligated": 31391866090.79
+    },
+    {
+     "period": 9,
+     "obligated": 35512816581.57
+    },
+    {
+     "period": 10,
+     "obligated": 39676026699.76
+    },
+    {
+     "period": 11,
+     "obligated": 43166986453.33
+    },
+    {
+     "period": 12,
+     "obligated": 50454183477.6
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2024,
+   "agency_budgetary_resources": 67061299651.16,
+   "agency_total_obligated": 52006258903.46,
+   "agency_total_outlayed": 52385538082.59,
+   "agency_obligation_by_period": [
+    {
+     "period": 2,
+     "obligated": 7970378221.79
+    },
+    {
+     "period": 3,
+     "obligated": 11384300486.11
+    },
+    {
+     "period": 4,
+     "obligated": 14716943289.98
+    },
+    {
+     "period": 5,
+     "obligated": 18216980030.19
+    },
+    {
+     "period": 6,
+     "obligated": 22135727590.26
+    },
+    {
+     "period": 7,
+     "obligated": 26794546170.52
+    },
+    {
+     "period": 8,
+     "obligated": 31616794737.19
+    },
+    {
+     "period": 9,
+     "obligated": 35168735256.78
+    },
+    {
+     "period": 10,
+     "obligated": 39335805602.88
+    },
+    {
+     "period": 11,
+     "obligated": 43629727132.63
+    },
+    {
+     "period": 12,
+     "obligated": 52006258903.46
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2023,
+   "agency_budgetary_resources": 69198013003.84,
+   "agency_total_obligated": 55576215204.85,
+   "agency_total_outlayed": 51449631893.11,
+   "agency_obligation_by_period": [
+    {
+     "period": 2,
+     "obligated": 7243397908.47
+    },
+    {
+     "period": 3,
+     "obligated": 11138626176.08
+    },
+    {
+     "period": 4,
+     "obligated": 14754710989.42
+    },
+    {
+     "period": 5,
+     "obligated": 19414651759.71
+    },
+    {
+     "period": 6,
+     "obligated": 26289823765.52
+    },
+    {
+     "period": 7,
+     "obligated": 29860267456.17
+    },
+    {
+     "period": 8,
+     "obligated": 33635852343.62
+    },
+    {
+     "period": 9,
+     "obligated": 36959213642.86
+    },
+    {
+     "period": 10,
+     "obligated": 40505382463.19
+    },
+    {
+     "period": 11,
+     "obligated": 46863765449.46
+    },
+    {
+     "period": 12,
+     "obligated": 55576215204.85
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2022,
+   "agency_budgetary_resources": 59259622793.72,
+   "agency_total_obligated": 49684118644.77,
+   "agency_total_outlayed": 45873755604.44,
+   "agency_obligation_by_period": [
+    {
+     "period": 2,
+     "obligated": 6249519691.19
+    },
+    {
+     "period": 3,
+     "obligated": 11502975757.45
+    },
+    {
+     "period": 4,
+     "obligated": 14647260425.42
+    },
+    {
+     "period": 5,
+     "obligated": 17488215220.86
+    },
+    {
+     "period": 6,
+     "obligated": 21224505716.56
+    },
+    {
+     "period": 7,
+     "obligated": 25408777953.94
+    },
+    {
+     "period": 8,
+     "obligated": 29531295110.02
+    },
+    {
+     "period": 9,
+     "obligated": 33457702727.62
+    },
+    {
+     "period": 10,
+     "obligated": 36850409526.6
+    },
+    {
+     "period": 11,
+     "obligated": 42548987953.64
+    },
+    {
+     "period": 12,
+     "obligated": 49684118644.77
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2021,
+   "agency_budgetary_resources": 54641326845.54,
+   "agency_total_obligated": 44310527077.8,
+   "agency_total_outlayed": 46156170622.97,
+   "agency_obligation_by_period": [
+    {
+     "period": 3,
+     "obligated": 7661825047.32
+    },
+    {
+     "period": 6,
+     "obligated": 21672825108.73
+    },
+    {
+     "period": 9,
+     "obligated": 25368168193.97
+    },
+    {
+     "period": 12,
+     "obligated": 44310527077.8
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2020,
+   "agency_budgetary_resources": 55475101557.58,
+   "agency_total_obligated": 47420465932.45,
+   "agency_total_outlayed": 46274434444.13,
+   "agency_obligation_by_period": [
+    {
+     "period": 3,
+     "obligated": 8194614222.09
+    },
+    {
+     "period": 6,
+     "obligated": 20311232236.41
+    },
+    {
+     "period": 9,
+     "obligated": 31819778577.37
+    },
+    {
+     "period": 12,
+     "obligated": 47420465932.45
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2019,
+   "agency_budgetary_resources": 55761272144.31,
+   "agency_total_obligated": 42341175319.89,
+   "agency_total_outlayed": 42150108057.23,
+   "agency_obligation_by_period": [
+    {
+     "period": 3,
+     "obligated": 9253856459.42
+    },
+    {
+     "period": 6,
+     "obligated": 18175478380.26
+    },
+    {
+     "period": 9,
+     "obligated": 27423987833.24
+    },
+    {
+     "period": 12,
+     "obligated": 42341175319.89
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2018,
+   "agency_budgetary_resources": 55660923546.73,
+   "agency_total_obligated": 39970356916.65,
+   "agency_total_outlayed": 38018802348.21,
+   "agency_obligation_by_period": [
+    {
+     "period": 3,
+     "obligated": 8457974370.3
+    },
+    {
+     "period": 6,
+     "obligated": 17102192319.95
+    },
+    {
+     "period": 9,
+     "obligated": 26024835920.18
+    },
+    {
+     "period": 12,
+     "obligated": 39970356916.65
+    }
+   ]
+  },
+  {
+   "fiscal_year": 2017,
+   "agency_budgetary_resources": 53462142734.57,
+   "agency_total_obligated": 41400905158.91,
+   "agency_total_outlayed": 39698016632.15,
+   "agency_obligation_by_period": [
+    {
+     "period": 6,
+     "obligated": 17894508209.44
+    },
+    {
+     "period": 9,
+     "obligated": 27811465428.83
+    },
+    {
+     "period": 12,
+     "obligated": 41400905158.91
+    }
+   ]
+  }
+ ]
+}
